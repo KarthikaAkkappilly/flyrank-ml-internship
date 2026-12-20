@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which 50 web pages should an editor check first?</title>
+<meta name="description" content="A research paper on ranking web pages by predicted Google position loss. In June 2026, 42 of the first 50 pages really got worse.">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#5f5f5f;--line:#e2e2e2;--wash:#f5f7fa;--s1:#257de0;--s2:#f47230;--mute:#b8b8b8;--link:#1b64be}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#a8a8a8;--line:#383838;--wash:#222529;--s1:#338ced;--s2:#e76624;--mute:#6b6b6b;--link:#6aabf1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:56px 20px 80px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:25px;line-height:1.25;margin:56px 0 12px}
+h3{font-size:18px;margin:32px 0 8px}
+p,ul,ol{margin:0 0 16px} li{margin-bottom:6px}
+a{color:var(--link)}
+.sub{font-size:19px;color:var(--soft);margin-bottom:20px}
+.by,figcaption,table,.hb,.cc,.lg,figure h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.by{font-size:14px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:32px}
+.abs{background:var(--wash);padding:22px 24px 8px;border-radius:8px} .abs h2{margin:0 0 8px;font-size:20px}
+figure{margin:32px 0} figure h3{margin:0 0 16px;font-size:16px;line-height:1.35}
+figcaption{font-size:14px;line-height:1.5;color:var(--soft);margin-top:14px}
+.r{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;padding:6px 0;font-size:14px}
+.l{text-align:right;line-height:1.3} .t{display:flex;align-items:center;gap:8px;border-left:1px solid var(--line)}
+.b{height:20px;background:var(--mute);border-radius:0 4px 4px 0} .hi{background:var(--s1)} .v{font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;margin-bottom:34px} .lg span{display:flex;align-items:center;gap:7px} .lg i{width:12px;height:12px;border-radius:3px}
+i.ref{height:0!important;width:20px!important;border-radius:0!important;border-top:2px dashed var(--soft)}
+.s1{background:var(--s1)} .s2{background:var(--s2)}
+.cc{padding:0 0 30px 44px} .plot{position:relative;height:230px;display:flex;border-bottom:1px solid var(--line)}
+.grid{position:absolute;left:0;right:0;border-top:1px solid var(--line)} .grid em{position:absolute;right:100%;margin-right:8px;top:-9px;font:12px/18px system-ui,sans-serif;color:var(--soft)}
+.refl{position:absolute;left:0;right:0;border-top:1.5px dashed var(--soft);z-index:2;pointer-events:none}
+.g{flex:1;position:relative;z-index:1} .cs{height:100%;display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.c{width:24px;border-radius:4px 4px 0 0;position:relative} .c>span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px;line-height:20px}
+.x{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:13px;padding-top:8px;color:var(--soft)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.4 system-ui,sans-serif;padding:6px 10px;border-radius:6px;max-width:260px;opacity:0}
+.tw{overflow-x:auto;margin:20px 0} table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--soft);font-weight:600} .n{text-align:right;padding-right:0;padding-left:12px;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.r{grid-template-columns:1fr;gap:3px}.l{text-align:left}main{padding-top:36px}.abs{padding:18px 18px 4px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Which 50 web pages should an editor check first?</h1>
+<p class="sub">Ranking pages by predicted Google position loss, using 60 days of search history</p>
+<p class="by">Karthika Akkappilly · FlyRank Machine Learning Internship · December 2026 · <a href="https://github.com/KarthikaAkkappilly/flyrank-ml-internship">Code and notebooks</a></p>
+
+<section class="abs"><h2>Abstract</h2>
+<p>An editor can review only about 50 pages in a week, but a website portfolio can have tens of thousands, so which pages should come first? I studied this with search data from the FlyRank ML Internship: 804,984 page windows for training and 89,750 pages from 39 clients for a test in June 2026. A Linear Regression model used 60 days of history to predict each page's average Google position for the next 30 days, and I ranked the pages by predicted percentage loss. In June, <b>42 of the first 50 pages really lost 20% or more of their position</b>, compared with 25 for a simple low-CTR rule and about 14 for any 50 pages. The list can help an editor choose what to review first, but it does not predict exact positions well and it does not show why a page falls.</p></section>
+
+<h2>1. The problem</h2>
+<p>Web pages lose their place in Google search results over time. A content editor can review them and fix some, but cannot check every page. If the editor starts with the wrong pages, two things happen: time is lost on healthy pages, and pages that are falling get no attention.</p>
+<p>This work supports one decision: <b>which pages should be reviewed first this week?</b> The output is a ranked list. The editor starts at the top and stops when the time is finished.</p>
+<p>The size of a fall depends on where the page starts. A page that goes from position 1 to 10 loses 900%. A page that goes from 20 to 25 loses 25%. Both are bad news, but the first page lost much more. So I rank by <b>percentage loss</b>, not by the position number.</p>
+
+<h2>2. Data</h2>
+<p>The source is the FlyRank ML Internship warehouse release on Hugging Face, table <code>fact_content_daily_performance</code>. It has daily numbers for each page: impressions, clicks and position from Google Search Console, and visits from Google Analytics (GA4).</p>
+<p>I turned the daily rows into time windows. One row is one page in one window: <b>60 days of history, then the next 30 days</b>. A new window starts every 15 days.</p>
+<div class="tw"><table><thead><tr><th>Part</th><th>Target days</th><th class=n>Pages or windows</th><th class=n>Lost 20% or more</th></tr></thead><tbody><tr><td>Train</td><td>28 March 2025 to 17 April 2026</td><td class=n>567,463</td><td class=n>28.3%</td></tr><tr><td>Validation</td><td>18 April to 31 May 2026</td><td class=n>93,267</td><td class=n>60.8%</td></tr><tr><td><b>June test</b></td><td>1 to 30 June 2026</td><td class=n>89,750</td><td class=n>27.1%</td></tr></tbody></table></div>
+<p><b>What I left out:</b></p>
+<ul>
+<li>Pages with fewer than 100 impressions in the last 30 days of history, because their average position is not reliable.</li>
+<li>Pages with no position in the next 30 days, because the real result is not known. In June this was 655 pages.</li>
+<li>144,254 windows that crossed the split between training and validation. They were used only when I trained the final model for June.</li>
+</ul>
+<p>Client and page IDs are hashed. They were used only for joining and grouping, never as model inputs. This paper contains no client names, page addresses or search queries.</p>
+
+<h2>3. Method</h2>
+<h3>From history to a ranked list</h3>
+<ol>
+<li><b>Inputs:</b> 27 features from the 60 days of history, such as impressions, clicks, CTR, past position, visits, and how they changed.</li>
+<li><b>Target:</b> the page's average position in the next 30 days. Position 1 is the top of Google.</li>
+<li><b>Percentage loss:</b> (predicted position − position now) ÷ position now × 100. "Position now" is the average of the last 30 days of history.</li>
+<li><b>Rank:</b> the biggest predicted loss comes first.</li>
+</ol>
+<h3>What I compared</h3>
+<p>The baseline is a simple rule: pages with a low click rate (CTR) for their position come first. I compared it with two models, <b>Linear Regression</b> and <b>gradient boosting</b>. I also included a list of pages whose position was already getting worse.</p>
+<h3>How I checked it</h3>
+<p>The main measure is <b>Precision@50</b>: of the first 50 pages in the list, how many really got worse? Here, "really got worse" means a real position loss of 20% or more.</p>
+<p>The split follows time, because in real work only the past is known. The models learned from earlier windows, and I chose between them on later ones. Both had the same Precision@50 on validation (0.94), so I kept the simpler one, Linear Regression. Then I trained it on all windows before June and tested it on June.</p>
+<p><b>Leakage checks:</b> no feature uses future data, every history window ends before its target starts, and no training target overlaps June. I also tested on clients that the model had never seen.</p>
+
+<h2>4. Results</h2>
+<figure><h3>In June, 42 of the first 50 pages in my list really got worse</h3>
+<div class="hb"><div class="r" tabindex="0" data-tip="My model (Linear Regression): 42 of 50 really got worse"><span class="l">My model (Linear Regression)</span><span class="t"><span class="b hi" style="width:75.0%"></span><span class="v">42</span></span></div><div class="r" tabindex="0" data-tip="Gradient boosting: 41 of 50 really got worse"><span class="l">Gradient boosting</span><span class="t"><span class="b" style="width:73.2%"></span><span class="v">41</span></span></div><div class="r" tabindex="0" data-tip="Low-CTR rule (baseline): 25 of 50 really got worse"><span class="l">Low-CTR rule (baseline)</span><span class="t"><span class="b" style="width:44.6%"></span><span class="v">25</span></span></div><div class="r" tabindex="0" data-tip="Any 50 pages (no method): about 14 of 50 really got worse"><span class="l">Any 50 pages (no method)</span><span class="t"><span class="b" style="width:25.0%"></span><span class="v">14</span></span></div><div class="r" tabindex="0" data-tip="Already getting worse: 2 of 50 really got worse"><span class="l">Already getting worse</span><span class="t"><span class="b" style="width:3.6%"></span><span class="v">2</span></span></div></div>
+<figcaption>Number of pages, out of the first 50, that really lost 20% or more of their position. June 2026, 89,750 pages, the same pages for every list.</figcaption></figure>
+<p>The model found 42 pages, the baseline 25. Without any method, about 14 of 50 would be expected, because 27% of all June pages got worse.</p>
+<p>One result stands out. Pages that were <b>already getting worse</b> in their history were a poor choice when I used only that sign: 2 of 50 continued to fall by 20% or more.</p>
+
+<figure><h3>The list is strongest at the top</h3>
+<div class="lg"><span><i class="s1"></i>My model (Linear Regression)</span><span><i class="s2"></i>Low-CTR rule (baseline)</span><span><i class="ref"></i>Any pages, no method (27%)</span></div><div class="cc"><div class="plot"><div class="grid" style="bottom:50%"><em>50%</em></div><div class="grid" style="bottom:100%"><em>100%</em></div><div class="refl" style="bottom:27.1%"></div><div class="g"><div class="cs"><div class="c s1" tabindex="0" style="height:90.0%" data-tip="My model (Linear Regression): 18 of 20 pages"><span>90%</span></div><div class="c s2" tabindex="0" style="height:40.0%" data-tip="Low-CTR rule (baseline): 8 of 20 pages"><span>40%</span></div></div><div class="x">First 20</div></div><div class="g"><div class="cs"><div class="c s1" tabindex="0" style="height:84.0%" data-tip="My model (Linear Regression): 42 of 50 pages"><span>84%</span></div><div class="c s2" tabindex="0" style="height:50.0%" data-tip="Low-CTR rule (baseline): 25 of 50 pages"><span>50%</span></div></div><div class="x">First 50</div></div><div class="g"><div class="cs"><div class="c s1" tabindex="0" style="height:67.0%" data-tip="My model (Linear Regression): 67 of 100 pages"><span>67%</span></div><div class="c s2" tabindex="0" style="height:45.0%" data-tip="Low-CTR rule (baseline): 45 of 100 pages"><span>45%</span></div></div><div class="x">First 100</div></div></div></div>
+<figcaption>Share of pages that really got worse in June, for the first 20, 50 and 100 pages of each list.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>List</th><th class=n>First 20</th><th class=n>First 50</th><th class=n>First 100</th><th class=n>Spearman</th></tr></thead><tbody><tr><td><b>My model (Linear Regression)</b></td><td class=n>18</td><td class=n>42</td><td class=n>67</td><td class=n>0.04</td></tr><tr><td>Gradient boosting</td><td class=n>18</td><td class=n>41</td><td class=n>66</td><td class=n>0.02</td></tr><tr><td>Low-CTR rule (baseline)</td><td class=n>8</td><td class=n>25</td><td class=n>45</td><td class=n>0.13</td></tr><tr><td>Any pages (no method)</td><td class=n>about 5</td><td class=n>about 14</td><td class=n>about 27</td><td class=n>0.00</td></tr><tr><td>Already getting worse</td><td class=n>0</td><td class=n>2</td><td class=n>10</td><td class=n>0.00</td></tr></tbody></table></div>
+<p>Spearman shows if the order of the <b>whole</b> list matches the real order (0 = no match, 1 = perfect). For my model it is only 0.04. The simple rule was higher, but also weak (0.13). So the top of my list is useful, but the order of all 89,750 pages is not.</p>
+
+<h3>Validation, and clients the model had never seen</h3>
+<div class="tw"><table><thead><tr><th>Validation, first 50 pages</th><th class=n>Known clients</th><th class=n>Clients never seen</th></tr></thead><tbody><tr><td>My model (Linear Regression)</td><td class=n>47</td><td class=n>45</td></tr><tr><td>Gradient boosting</td><td class=n>47</td><td class=n>46</td></tr><tr><td>Low-CTR rule (baseline)</td><td class=n>47</td><td class=n>not needed (the rule does not learn)</td></tr><tr><td>Any 50 pages (no method)</td><td class=n>about 30</td><td class=n>about 30</td></tr></tbody></table></div>
+<p>The model still worked for new clients. But on validation the simple rule was <b>as good as the model</b>. In that period 61% of all pages got worse, so many lists looked good. The clear difference between the model and the rule appears only in June.</p>
+
+<figure><h3>Position history had the biggest effect on the first 50 pages</h3>
+<div class="hb"><div class="r" tabindex="0" data-tip="Position history: main reason for 43 of 50 pages"><span class="l">Position history</span><span class="t"><span class="b hi" style="width:87.0%"></span><span class="v">35%</span></span></div><div class="r" tabindex="0" data-tip="Website visits (GA4): main reason for 7 of 50 pages"><span class="l">Website visits (GA4)</span><span class="t"><span class="b hi" style="width:41.3%"></span><span class="v">17%</span></span></div><div class="r" tabindex="0" data-tip="Clicks and CTR: main reason for 0 of 50 pages"><span class="l">Clicks and CTR</span><span class="t"><span class="b hi" style="width:12.6%"></span><span class="v">5%</span></span></div><div class="r" tabindex="0" data-tip="Impressions: main reason for 0 of 50 pages"><span class="l">Impressions</span><span class="t"><span class="b hi" style="width:3.5%"></span><span class="v">1%</span></span></div></div>
+<figcaption>Average push towards a worse predicted position, for the first 50 pages (SHAP values). Position history was the main reason for 43 pages, and website visits for 7. This shows what the model used, not what caused a loss.</figcaption></figure>
+<p>All of the first 50 pages were in the top 10 positions: 19 had a position from 1 to 3, and 31 from 3 to 10. Pages near the top have more room to fall, and a small fall is a large percentage there.</p>
+
+<h3>Where the model was wrong</h3>
+<ul>
+<li><b>False alarm:</b> the page with priority 3 was predicted to go from position 3.3 to 7.3, but it improved to 3.0. It had only 31 impressions in the first 30 days, so there was little history to learn from.</li>
+<li><b>Missed page:</b> one page fell from position 6.5 to 99, but the model expected almost no change. Its impressions were already falling.</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li><b>Exact positions are weak.</b> In June, the predicted position was 7.9 places away from the real one on average. Simply guessing "no change" was better, at 6.9 places.</li>
+<li><b>One client has many of the pages.</b> 20 of the first 50 pages belong to one client. Still, any 50 pages from the same clients would give only about 10 that got worse, so the result does not come only from choosing certain clients.</li>
+<li><b>One test month.</b> Validation and June were very different (61% and 27% of pages got worse). The result can change in other months.</li>
+<li><b>June was not completely fresh.</b> Before this model, I tried a version that predicted a drop in impressions, and I saw its June results. No model in this paper was chosen using June.</li>
+<li><b>Pages that disappeared are missing.</b> Pages with no position in June are not counted.</li>
+<li><b>No causes.</b> These are patterns in past data from one portfolio. They do not show why a page falls, that a fix will help, or how Google's algorithm works.</li>
+</ul>
+
+<h2>6. Recommendations, in order</h2>
+<ol>
+<li><b>Start with the first 20 pages.</b> 18 of them really got worse in June.</li>
+<li><b>Then check the next 30 pages.</b> Together, 42 of 50 really got worse. After that the list becomes weaker: 67 of 100.</li>
+<li><b>Look at the amount of history first.</b> If a page had very few impressions, be careful with its prediction.</li>
+<li><b>Use the sign in the history to decide what to check</b> (table below).</li>
+<li><b>Compare the list with the simple rule every month.</b> If the model is no longer better, use the rule or train the model again.</li>
+</ol>
+<div class="tw"><table><thead><tr><th>What the history shows</th><th>Check this first</th><th class=n>Really got worse in June</th></tr></thead><tbody><tr><td><b>Low CTR for its position</b><br>CTR is in the lowest 25% of pages at a similar position</td><td>Review the title and description. Check that clicks are measured correctly.</td><td class=n>34 of 39</td></tr><tr><td><b>Impressions falling</b><br>down 20% or more inside the 60 days</td><td>Check that the page is still indexed and that people still search for the topic.</td><td class=n>10 of 12</td></tr><tr><td><b>Position already falling</b><br>20% or more worse inside the 60 days</td><td>Compare it with the pages that rank above it. Look for old or missing content.</td><td class=n>6 of 6</td></tr><tr><td><b>No clear sign</b><br>only the model's prediction</td><td>Look at the page by hand before changing anything.</td><td class=n>5 of 8</td></tr></tbody></table></div>
+<p>One page can have more than one sign, and some groups are small, so the last column is only a guide.</p>
+<p><b>A person should always decide.</b> Pages should not be rewritten, merged or deleted automatically from this list.</p>
+
+<h2>7. Reproducibility</h2>
+<p>All code is public in <a href="https://github.com/KarthikaAkkappilly/flyrank-ml-internship">my repository</a>:</p>
+<ul>
+<li><a href="https://github.com/KarthikaAkkappilly/flyrank-ml-internship/blob/main/work/notebooks/w03_feature_leakage_check.ipynb">Features, time windows and leakage checks</a></li>
+<li><a href="https://github.com/KarthikaAkkappilly/flyrank-ml-internship/blob/main/work/notebooks/w04_baseline_score.ipynb">The low-CTR baseline</a></li>
+<li><a href="https://github.com/KarthikaAkkappilly/flyrank-ml-internship/blob/main/work/notebooks/w05_model.ipynb">The model and its errors</a></li>
+<li><a href="https://github.com/KarthikaAkkappilly/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb">Capstone notebook: every chart and result table in this paper</a></li>
+</ul>
+<p>The random seed is 42. I used Python 3.13.18, pandas 2.3.3 and scikit-learn 1.6.1 on Kaggle. The data is not in the repository. To run the notebooks again, request access to the FlyRank dataset on Hugging Face, build the windows with the first notebook, and then run the others.</p>
+
+<h2>8. Acknowledgments and data credit</h2>
+<p>Built on the FlyRank ML Internship dataset. Thank you to <a href="https://flyrank.ai">FlyRank</a> for the data and the internship program.</p>
+</main>
+<div id="tip" role="status"></div>
+<script>
+(function(){var t=document.getElementById('tip');
+function show(e,x,y){t.textContent=e.dataset.tip;t.style.opacity=1;var w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(x-w/2,innerWidth-w-8))+'px';t.style.top=Math.max(8,y-h-12)+'px'}
+document.querySelectorAll('[data-tip]').forEach(function(e){
+e.addEventListener('pointermove',function(v){show(e,v.clientX,v.clientY)});
+e.addEventListener('focus',function(){var r=e.getBoundingClientRect();show(e,r.left+r.width/2,r.top)});
+['pointerleave','blur'].forEach(function(k){e.addEventListener(k,function(){t.style.opacity=0})})})})();
+</script>
+</body>
+</html>
